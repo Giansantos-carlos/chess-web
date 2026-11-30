@@ -1,0 +1,29 @@
+:root {
+  --bg: #302e2c;
+  --panel-bg: #262522;
+  --text: #ffffff;
+  --text-muted: #b8b6b2;
+  --square-light: #eeeed2;
+  --square-dark: #769656;
+  --square-selected: #f6f682;
+  --square-target: rgba(0, 0, 0, 0.18);
+  --square-last-move: rgba(255, 215, 0, 0.35);
+  --square-check: rgba(220, 20, 60, 0.55);
+  --accent: #7fa650;
+
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
