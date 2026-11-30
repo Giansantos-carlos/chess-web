@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Color, Move, PieceSymbol, Square } from 'chess.js'
-import { pieceGlyph } from '../chess/pieceGlyphs'
+import PieceIcon from './PieceIcon'
 import PromotionDialog from './PromotionDialog'
 
 type BoardCell = { square: Square; type: PieceSymbol; color: Color } | null
@@ -45,21 +45,38 @@ function Board({ board, turn, isCheck, movesFrom, onMove, lastMove }: BoardProps
     }
   }
 
+  function attemptMove(from: Square, to: Square) {
+    const matching = legalTargets.filter((m) => m.from === from && m.to === to)
+    if (matching.length === 0) return false
+    if (matching[0].promotion) {
+      setPendingPromotion({ from, to })
+    } else {
+      onMove(from, to)
+    }
+    setSelected(null)
+    setLegalTargets([])
+    return true
+  }
+
   function handleSquareClick(square: Square) {
     if (selected) {
-      const matching = legalTargets.filter((m) => m.to === square)
-      if (matching.length > 0) {
-        if (matching[0].promotion) {
-          setPendingPromotion({ from: selected, to: square })
-        } else {
-          onMove(selected, square)
-        }
-        setSelected(null)
-        setLegalTargets([])
-        return
-      }
+      if (attemptMove(selected, square)) return
     }
     selectSquare(square)
+  }
+
+  function handleDragStart(square: Square) {
+    const piece = getPieceAt(square)
+    if (piece && piece.color === turn) {
+      setSelected(square)
+      setLegalTargets(movesFrom(square))
+    }
+  }
+
+  function handleDrop(square: Square) {
+    if (selected) {
+      attemptMove(selected, square)
+    }
   }
 
   function confirmPromotion(piece: PieceSymbol) {
@@ -75,11 +92,11 @@ function Board({ board, turn, isCheck, movesFrom, onMove, lastMove }: BoardProps
           rowCells.map((cell, col) => {
             const square = squareAt(row, col)
             const isLight = (row + col) % 2 === 0
+            const target = legalTargets.find((m) => m.to === square)
             const classes = [
               'square',
               isLight ? 'square--light' : 'square--dark',
               selected === square && 'square--selected',
-              legalTargets.some((m) => m.to === square) && 'square--target',
               lastMove && (lastMove.from === square || lastMove.to === square) && 'square--last-move',
               isCheck && cell?.type === 'k' && cell.color === turn && 'square--check',
             ]
@@ -87,11 +104,26 @@ function Board({ board, turn, isCheck, movesFrom, onMove, lastMove }: BoardProps
               .join(' ')
 
             return (
-              <div key={square} className={classes} onClick={() => handleSquareClick(square)}>
+              <div
+                key={square}
+                className={classes}
+                onClick={() => handleSquareClick(square)}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={() => handleDrop(square)}
+              >
                 {col === 0 && <span className="coord coord--rank">{8 - row}</span>}
                 {row === 7 && <span className="coord coord--file">{String.fromCharCode(97 + col)}</span>}
                 {cell && (
-                  <span className={`piece piece--${cell.color}`}>{pieceGlyph(cell.color, cell.type)}</span>
+                  <span
+                    className="piece"
+                    draggable
+                    onDragStart={() => handleDragStart(square)}
+                  >
+                    <PieceIcon type={cell.type} color={cell.color} />
+                  </span>
+                )}
+                {target && (
+                  <span className={cell ? 'move-marker move-marker--capture' : 'move-marker move-marker--dot'} />
                 )}
               </div>
             )

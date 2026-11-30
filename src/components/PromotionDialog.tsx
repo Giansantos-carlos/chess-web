@@ -1,5 +1,5 @@
 import type { Color, PieceSymbol } from 'chess.js'
-import { pieceGlyph } from '../chess/pieceGlyphs'
+import PieceIcon from './PieceIcon'
 
 const CHOICES: PieceSymbol[] = ['q', 'r', 'b', 'n']
 
@@ -16,7 +16,7 @@ function PromotionDialog({ color, onChoose }: PromotionDialogProps) {
         <div className="promotion-choices">
           {CHOICES.map((piece) => (
             <button key={piece} onClick={() => onChoose(piece)} className="promotion-choice" aria-label={piece}>
-              {pieceGlyph(color, piece)}
+              <PieceIcon type={piece} color={color} />
             </button>
           ))}
         </div>

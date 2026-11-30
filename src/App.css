@@ -18,6 +18,55 @@
   align-items: flex-start;
 }
 
+.board-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Player bars */
+.player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--panel-bg);
+  min-height: 32px;
+}
+
+.player-bar--active {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.player-bar-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.player-bar-captured {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.captured-piece {
+  width: 18px;
+  height: 18px;
+  margin-left: -6px;
+}
+
+.captured-piece:first-child {
+  margin-left: 0;
+}
+
+.material-diff {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 /* Board */
 .board-wrap {
   position: relative;
@@ -67,30 +116,21 @@
   background: var(--square-check);
 }
 
-.square--target::before {
-  content: '';
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--square-target);
-  z-index: 1;
-}
-
 .piece {
-  font-size: 44px;
-  line-height: 1;
+  position: relative;
   z-index: 2;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  width: 80%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
 }
 
-.piece--w {
-  color: #ffffff;
-  -webkit-text-stroke: 1px #1b1a18;
-}
-
-.piece--b {
-  color: #1b1a18;
+.piece-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
 }
 
 .coord {
@@ -117,6 +157,27 @@
 
 .square--dark .coord {
   color: var(--square-light);
+}
+
+/* Legal move markers, chess.com style: dot for quiet move, ring for capture */
+.move-marker {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.move-marker--dot {
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.move-marker--capture {
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.22);
 }
 
 /* Promotion dialog */
@@ -146,7 +207,7 @@
 .promotion-choice {
   width: 48px;
   height: 48px;
-  font-size: 32px;
+  padding: 4px;
   background: var(--square-light);
   border: none;
   border-radius: 4px;
@@ -215,6 +276,11 @@
   color: var(--text-muted);
 }
 
+.move-san--current {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .btn-new-game {
   background: var(--accent);
   color: #ffffff;
@@ -238,10 +304,6 @@
   .board {
     grid-template-columns: repeat(8, 11vw);
     grid-template-rows: repeat(8, 11vw);
-  }
-
-  .piece {
-    font-size: 7vw;
   }
 
   .sidebar {
