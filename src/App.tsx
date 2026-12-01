@@ -19,6 +19,10 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
+        <a href="https://gforce-five.vercel.app/" className="app-brand">
+          <img src="/favicon.svg" alt="GForce System" width={32} height={32} />
+          <span>GForce System</span>
+        </a>
         <h1>Xadrez</h1>
       </header>
       <main className="app-main">

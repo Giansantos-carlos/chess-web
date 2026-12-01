@@ -1,0 +1,6 @@
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>GForce System</title>
+  <rect width="120" height="120" fill="#050505"/>
+  <polygon points="60,6 110,33 110,87 60,114 10,87 10,33" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <text x="60" y="80" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="58" text-anchor="middle" fill="#ffffff">G</text>
+</svg>
